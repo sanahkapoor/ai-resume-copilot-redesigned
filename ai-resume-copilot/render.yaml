@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-resume-copilot-api
+    env: node
+    rootDir: .
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: NODE_ENV
+        value: production
+
+  - type: static
+    name: ai-resume-copilot-client
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_URL
+        value: https://ai-resume-copilot-api.onrender.com

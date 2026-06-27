@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --body-text: #e2e8f0;
+  --app-border: rgba(148, 163, 184, 0.14);
+  --root-surface: rgba(5, 8, 22, 0.2);
+  --body-bg:
+    radial-gradient(1100px 540px at 100% -10%, rgba(59, 130, 246, 0.18), transparent 54%),
+    radial-gradient(900px 480px at -10% 100%, rgba(20, 184, 166, 0.14), transparent 50%),
+    linear-gradient(180deg, #050816 0%, #0b1220 54%, #10192c 100%);
+}
+
+body[data-theme="light"] {
+  --body-text: #0f172a;
+  --app-border: rgba(100, 116, 139, 0.22);
+  --root-surface: rgba(241, 245, 249, 0.7);
+  --body-bg:
+    radial-gradient(940px 500px at 100% -10%, rgba(14, 165, 233, 0.22), transparent 56%),
+    radial-gradient(920px 500px at -10% 100%, rgba(56, 189, 248, 0.16), transparent 54%),
+    linear-gradient(180deg, #eef5ff 0%, #e2ebff 56%, #dce7ff 100%);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background: var(--body-bg);
+  color: var(--body-text);
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Sora", "Segoe UI", sans-serif;
+}
+
+p,
+li,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+#root {
+  width: min(1160px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--app-border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--root-surface);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
